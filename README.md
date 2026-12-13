@@ -2,6 +2,9 @@
 
 This is a minimal implementation of the RAG model for question answering.
 
+# postman-link
+"https://documenter.getpostman.com/view/46945836/2sBYPxzqf3"
+
 ## The Course
 
 This is an educational project where all of the codes where explained (step by step) via a set of `Arabic` youtube videos. Please check the list:

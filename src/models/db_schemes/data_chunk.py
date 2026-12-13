@@ -1,3 +1,4 @@
+
 from typing import Optional
 
 from bson.objectid import ObjectId
@@ -10,7 +11,7 @@ class DataChunk(BaseModel):
         populate_by_name=True,
     )
 
-    id: Optional[ObjectId]  = Field(None, alias="_id")
+    id: Optional[ObjectId] = Field(None, alias="_id")
     chunk_text: str = Field(
         ...,
         min_length=1,
@@ -27,18 +28,22 @@ class DataChunk(BaseModel):
     )
     chunk_project_id: ObjectId
     chunk_asset_id: ObjectId
-      
+
     @classmethod
     def get_indexes(cls):
         return [
             {
-                "key":[
-                    ("chunk_project_id", 1)
+                "key": [
+                    ("chunk_project_id", 1),
+                    ("chunk_asset_id", 1),
+                    ("chunk_order", 1),
+                    ("_id", 1)
                 ],
-                "name": "chunk_project_id_1",
+                "name": "chunk_project_asset_order_id",
                 "unique": False
             }
         ]
+
 
 class RetrievedDocument(BaseModel):
     text: str

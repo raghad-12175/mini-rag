@@ -1,11 +1,12 @@
-from pydantic import BaseModel
+
+from pydantic import BaseModel, Field
 from typing import Optional
 
+
 class PushRequest(BaseModel):
-    do_reset: Optional[int] = 0
-    
+    do_reset: int = Field(default=0, ge=0, le=1)
+
+
 class SearchRequest(BaseModel):
-    text: str 
-    limit:Optional[int] =5
-    
-    
+    text: str
+    limit: Optional[int] = Field(default=20, ge=1, le=100)

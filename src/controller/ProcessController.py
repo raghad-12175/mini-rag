@@ -38,6 +38,7 @@ class ProcessController(BaseController):
             self.project_path,
             file_id
         )
+
         if not os.path.exists(file_path):
             return None
 
@@ -65,16 +66,18 @@ class ProcessController(BaseController):
         loader = self.get_file_loader(
             file_id=file_id
         )
+
         if loader:
-          return loader.load()
-      
+            return loader.load()
+
         return None
+
     def process_file_content(
         self,
         file_id: str,
         file_content: list,
-        chunk_size: int = 100,
-        overlap_size: int = 20
+        chunk_size: int = 700,
+        overlap_size: int = 120
     ):
 
         if chunk_size <= 0:
